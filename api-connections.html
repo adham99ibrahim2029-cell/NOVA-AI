@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA AI | API Connections</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080d18;
+      color: #edf2ff;
+      min-height: 100vh;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: #0c1424;
+      border-right: 1px solid #1d2b42;
+      padding: 28px 18px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: bold;
+      color: #69a9ff;
+      margin-bottom: 45px;
+    }
+
+    .brand span {
+      color: white;
+    }
+
+    .nav-title {
+      color: #77869e;
+      font-size: 11px;
+      margin: 25px 10px 12px;
+      letter-spacing: 1px;
+    }
+
+    .nav-item {
+      display: block;
+      color: #aebbd0;
+      text-decoration: none;
+      padding: 13px;
+      margin-bottom: 7px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      background: #172b48;
+      color: #70b2ff;
+    }
+
+    .main {
+      flex: 1;
+      padding: 35px;
+      max-width: 1400px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    .subtitle {
+      color: #8998ae;
+      margin-top: 9px;
+      font-size: 14px;
+    }
+
+    .status {
+      color: #65d9a0;
+      background: #102b27;
+      padding: 9px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .section {
+      background: #101a2b;
+      border: 1px solid #1e3049;
+      border-radius: 13px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    .muted {
+      color: #8998ae;
+      font-size: 13px;
+      margin-top: 7px;
+    }
+
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 17px;
+    }
+
+    .provider {
+      background: #0b1423;
+      border: 1px solid #263a56;
+      border-radius: 11px;
+      padding: 20px;
+    }
+
+    .provider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .provider h3 {
+      font-size: 17px;
+    }
+
+    .tag {
+      color: #70b2ff;
+      background: #142c4a;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    label {
+      display: block;
+      color: #aebbd0;
+      font-size: 12px;
+      margin: 15px 0 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      background: #111e31;
+      border: 1px solid #2a3c55;
+      border-radius: 7px;
+      color: white;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #579fff;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 11px 15px;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: #287ee8;
+      color: white;
+    }
+
+    .secondary {
+      background: #1b2b42;
+      color: #c7d7ef;
+    }
+
+    .danger {
+      background: #3a1d2a;
+      color: #ff9aaa;
+    }
+
+    .provider-actions {
+      display: flex;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .provider-actions button {
+      flex: 1;
+    }
+
+    .billing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .billing-card {
+      padding: 19px;
+      border-radius: 10px;
+      background: #0b1423;
+      border: 1px solid #263a56;
+    }
+
+    .billing-card h3 {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .billing-card p {
+      color: #91a1b9;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: #69a9ff;
+      font-size: 23px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .notice {
+      padding: 14px;
+      background: #302719;
+      border: 1px solid #69502b;
+      color: #f4cb85;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 18px;
+    }
+
+    .message {
+      color: #77dca7;
+      font-size: 13px;
+      margin-top: 14px;
+      min-height: 18px;
+    }
+
+    @media (max-width: 750px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 18px;
+      }
+
+      .brand {
+        margin-bottom: 15px;
+      }
+
+      .main {
+        padding: 20px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">NOVA <span>AI</span></div>
+
+    <div class="nav-title">WORKSPACE</div>
+    <a class="nav-item" href="index.html">Dashboard</a>
+    <a class="nav-item" href="index.html">AI Assistant</a>
+    <a class="nav-item" href="index.html">Coding Agent</a>
+    <a class="nav-item" href="index.html">Projects</a>
+
+    <div class="nav-title">ACCOUNT</div>
+    <a class="nav-item active" href="api-connections.html">
+      API Connections
+    </a>
+    <a class="nav-item" href="#models">Models</a>
+    <a class="nav-item" href="#subscription">Subscription</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>API Connections</h1>
+        <p class="subtitle">
+          Connect AI providers and manage your models.
+        </p>
+      </div>
+      <div class="status">● BYOK + NOVA Credits</div>
+    </header>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <h2>AI Providers</h2>
+          <p class="muted">Manage your external AI connections.</p>
+        </div>
+        <button class="primary" id="addProvider">
+          + Add Provider
+        </button>
+      </div>
+
+      <div class="provider-grid" id="providerGrid">
+
+        <div class="provider" data-provider="OpenAI">
+          <div class="provider-top">
+            <h3>OpenAI</h3>
+            <span class="tag">Provider</span>
+          </div>
+
+          <label>API Key</label>
+          <input type="password"
+            class="api-key"
+            placeholder="Enter your OpenAI API key"
+            autocomplete="off">
+
+          <label>Default Model</label>
+          <select class="model">
+            <option value="gpt-4.1">GPT-4.1</option>
+            <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
+            <option value="gpt-4o">GPT-4o</option>
+          </select>
+
+          <div class="provider-actions">
+            <button class="secondary reveal">Show</button>
+            <button class="primary save-provider">Save</button>
+          </div>
+          <div class="message"></div>
+        </div>
+
+        <div class="provider" data-provider="NVIDIA">
+          <div class="provider-top">
+            <h3>NVIDIA</h3>
+            <span class="tag">Provider</span>
+          </div>
+
+          <label>API Key</label>
+          <input type="password"
+            class="api-key"
+            placeholder="Enter your NVIDIA API key"
+            autocomplete="off">
+
+          <label>Default Model</label>
+          <select class="model">
+            <option value="nvidia/nemotron-3.5-super-vl-120b-a12b">
+              Nemotron 3.5 Super VL
+            </option>
+          </select>
+
+          <div class="provider-actions">
+            <button class="secondary reveal">Show</button>
+            <button class="primary save-provider">Save</button>
+          </div>
+          <div class="message"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="models">
+      <h2>Model Management</h2>
+      <p class="muted">
+        Choose the default provider and model for your AI requests.
+      </p>
+
+      <label>Default AI Provider</label>
+      <select id="defaultProvider">
+        <option>OpenAI</option>
+        <option>NVIDIA</option>
+        <option>NOVA Credits</option>
+      </select>
+
+      <label>Model Routing</label>
+      <select id="routing">
+        <option value="manual">Manual Selection</option>
+        <option value="preferred">Preferred Provider</option>
+        <option value="fallback">Fallback if unavailable</option>
+      </select>
+
+      <p class="muted">
+        Requests are sent to the selected provider.
+        Fallback is used only when enabled by the user.
+      </p>
+    </section>
+
+    <section class="section" id="subscription">
+      <h2>Subscription & Billing</h2>
+      <p class="muted">
+        NOVA AI supports two payment methods.
+      </p>
+
+      <div class="billing-grid">
+        <div class="billing-card">
+          <h3>Bring Your Own Key</h3>
+          <div class="highlight">BYOK</div>
+          <p>
+            Connect your own API keys.
+            Provider usage is billed directly
+            by your AI provider.
+          </p>
+        </div>
+
+        <div class="billing-card">
+          <h3>NOVA AI Credits</h3>
+          <div class="highlight">Credits</div>
+          <p>
+            Purchase NOVA credits and use
+            supported AI models through
+            your platform subscription.
+          </p>
+        </div>
+
+        <div class="billing-card">
+          <h3>Platform Subscription</h3>
+          <div class="highlight">NOVA</div>
+          <p>
+            Manage your platform plan,
+            account features and usage limits.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice">
+      Security notice: This is currently a frontend prototype.
+      API keys are not transmitted, saved or encrypted yet.
+      Never enter a real API key until the secure backend
+      and encrypted key storage are implemented.
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const providerGrid = document.getElementById("providerGrid");
+
+  document.querySelectorAll(".reveal").forEach(button => {
+    button.addEventListener("click", () => {
+      const input = button.closest(".provider")
+        .querySelector(".api-key");
+
+      input.type = input.type === "password"
+        ? "text"
+        : "password";
+
+      button.textContent =
+        input.type === "password" ? "Show" : "Hide";
+    });
+  });
+
+  document.querySelectorAll(".save-provider").forEach(button => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".provider");
+      const message = card.querySelector(".message");
+
+      message.textContent =
+        "Demo only: secure backend connection is not configured.";
+
+      message.style.color = "#f4cb85";
+    });
+  });
+
+  document.getElementById("addProvider")
+    .addEventListener("click", () => {
+      const name = prompt(
+        "Enter provider name (e.g. Anthropic):"
+      );
+
+      if (!name || !name.trim()) return;
+
+      const card = document.createElement("div");
+      card.className = "provider";
+      card.dataset.provider = name.trim();
+
+      const heading = document.createElement("h3");
+      heading.textContent = name.trim();
+
+      const label = document.createElement("label");
+      label.textContent = "API Key";
+
+      const input = document.createElement("input");
+      input.type = "password";
+      input.className = "api-key";
+      input.placeholder = "Enter API key";
+      input.autocomplete = "off";
+
+      const modelLabel = document.createElement("label");
+      modelLabel.textContent = "Default Model";
+
+      const select = document.createElement("select");
+      select.className = "model";
+
+      const option = document.createElement("option");
+      option.textContent = "Configure model in backend";
+      select.appendChild(option);
+
+      const message = document.createElement("div");
+      message.className = "message";
+
+      const actions = document.createElement("div");
+      actions.className = "provider-actions";
+
+      const save = document.createElement("button");
+      save.className = "primary save-provider";
+      save.textContent = "Save";
+
+      save.addEventListener("click", () => {
+        message.textContent =
+          "Demo only: backend configuration required.";
+        message.style.color = "#f4cb85";
+      });
+
+      actions.appendChild(save);
+
+      card.append(
+        heading, label, input,
+        modelLabel, select, actions, message
+      );
+
+      providerGrid.appendChild(card);
+    });
+</script>
+
+</body>
+  </html>
+  
