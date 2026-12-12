@@ -1,41 +1,43 @@
 
-/* =================================
-   NOVA AI - Core JavaScript
-   ================================= */
+/* =====================================
+   NOVA AI — CORE INTERACTION ENGINE
+   ===================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-    console.log("NOVA AI System Initialized");
+  console.log("✦ NOVA AI SYSTEM ONLINE");
 
-    const sendButton = document.getElementById("sendBtn");
-    const messageInput = document.getElementById("userInput");
-    const chatBox = document.getElementById("chatBox");
+  const startBtn = document.getElementById("startBtn");
 
-    if (!sendButton || !messageInput || !chatBox) {
-        console.warn("NOVA AI: Chat elements not found.");
-        return;
-    }
+  // Launch NOVA AI
+  if (startBtn) {
+    startBtn.addEventListener("click", () => {
+      const features = document.getElementById("features");
 
-    function sendMessage() {
-        const message = messageInput.value.trim();
-
-        if (!message) return;
-
-        const userMessage = document.createElement("div");
-        userMessage.className = "message user-message";
-        userMessage.textContent = message;
-
-        chatBox.appendChild(userMessage);
-        messageInput.value = "";
-
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    sendButton.addEventListener("click", sendMessage);
-
-    messageInput.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" && !event.shiftKey) {
-            event.preventDefault();
-            sendMessage();
-        }
+      if (features) {
+        features.scrollIntoView({
+          behavior: "smooth"
+        });
+      }
     });
+  }
+
+  // Card interaction
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const title = card.querySelector("h3");
+
+      if (title) {
+        console.log("NOVA AI Module:", title.textContent);
+      }
+    });
+  });
+
+  // Platform status
+  console.log("NOVA AI Platform Initialized");
+  console.log("AI Assistant: Ready");
+  console.log("Coding Agent: Ready");
+  console.log("Multi-Agent System: Ready");
+  console.log("Business Automation: Ready");
 });
