@@ -1,43 +1,74 @@
 
 /* =====================================
-   NOVA AI — CORE INTERACTION ENGINE
+   NOVA AI — CHAT INTERFACE ENGINE
    ===================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("✦ NOVA AI SYSTEM ONLINE");
 
-  const startBtn = document.getElementById("startBtn");
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("userInput");
+  const chatBox = document.getElementById("chatBox");
+  const sendBtn = document.getElementById("sendBtn");
 
-  // Launch NOVA AI
-  if (startBtn) {
-    startBtn.addEventListener("click", () => {
-      const features = document.getElementById("features");
-
-      if (features) {
-        features.scrollIntoView({
-          behavior: "smooth"
-        });
-      }
-    });
+  if (!form || !input || !chatBox || !sendBtn) {
+    console.warn("NOVA AI: Chat interface not found.");
+    return;
   }
 
-  // Card interaction
-  const cards = document.querySelectorAll(".card");
+  function addMessage(text, type) {
+    const message = document.createElement("div");
 
-  cards.forEach((card) => {
-    card.addEventListener("click", () => {
-      const title = card.querySelector("h3");
+    message.className = `message ${type}`;
+    message.textContent = text;
 
-      if (title) {
-        console.log("NOVA AI Module:", title.textContent);
+    chatBox.appendChild(message);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    return message;
+  }
+
+  async function handleMessage(event) {
+    event.preventDefault();
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    addMessage(message, "user-message");
+
+    input.value = "";
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Thinking...";
+
+    const loading = addMessage(
+      "NOVA AI is processing your request...",
+      "assistant-message"
+    );
+
+    try {
+      if (!window.NOVA_AI) {
+        throw new Error("NOVA AI engine is not loaded.");
       }
-    });
-  });
 
-  // Platform status
-  console.log("NOVA AI Platform Initialized");
-  console.log("AI Assistant: Ready");
-  console.log("Coding Agent: Ready");
-  console.log("Multi-Agent System: Ready");
-  console.log("Business Automation: Ready");
+      const result = await window.NOVA_AI.sendMessage(message);
+
+      loading.textContent = result.reply || "No response received.";
+
+    } catch (error) {
+      loading.textContent =
+        "Connection unavailable. Please try again later.";
+
+      console.error("NOVA AI Error:", error);
+
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send ↗";
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", handleMessage);
+
+  console.log("NOVA AI Chat Interface Ready.");
+
 });
